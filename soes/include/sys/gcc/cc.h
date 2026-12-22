@@ -75,15 +75,25 @@ extern "C"
 #endif
 
 #ifdef ESC_DEBUG
-#ifdef __rtk__
-#include <kern/rprint.h>
-#define DPRINT(...) rprintp ("soes: "__VA_ARGS__)
+    #ifdef __rtk__
+        #include <kern/rprint.h>
+        #define DPRINT(...) rprintp ("soes: "__VA_ARGS__)
+    #else
+        #include <stdio.h>
+        #define DPRINT(fmt, ...)                        \
+        do {                                        \
+            printf("soes: " fmt , ##__VA_ARGS__);   \
+        } while (0)
+        #if !defined(PRINTLN)
+        #define PRINTLN(fmt, ...)                         \
+            do {                                          \
+                printf(fmt "\r\n", ##__VA_ARGS__);        \
+            } while (0)
+        #endif
+    #endif
 #else
-#include <stdio.h>
-#define DPRINT(fmt, ...) printf("soes: " fmt, ##__VA_ARGS__)
-#endif
-#else
-#define DPRINT(...)
+    #define DPRINT(...)
+    #define PRINTLN(...)
 #endif
 
 #ifdef __cplusplus
